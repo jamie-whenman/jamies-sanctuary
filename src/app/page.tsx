@@ -1,103 +1,114 @@
-import Image from "next/image";
+'use client';
+
+{/* FontAwesome Icon */}
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
+
+{/*GSAP */}
+import { useGSAP } from "@gsap/react";
+import { useRef, useState } from "react";
+import gsap from "gsap";
+
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [hovered, setHovered] = useState<string | null>(null);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const title = useRef<HTMLDivElement | null>(null);
+  const secondarytitle = useRef<HTMLDivElement | null>(null);
+  const bio = useRef<HTMLDivElement | null>(null);
+  const main = useRef<HTMLDivElement | null>(null);
+  const portfolio = useRef<HTMLDivElement | null>(null);
+    
+  useGSAP(() => {
+    gsap.fromTo(title.current, { opacity: 0}, { opacity: 1, duration: 4});
+
+    gsap.fromTo(secondarytitle.current, { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 4, delay: 2});
+
+    gsap.fromTo(bio.current, { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 4, delay: 6});
+
+    gsap.fromTo(main.current, { opacity: 0, x: -200 }, { opacity: 1, x:0, duration: 4, delay: 6});
+
+    gsap.fromTo(portfolio.current, { opacity: 0 }, { opacity: 1, duration: 4, delay: 10});
+  }, []);
+
+  return (
+      <main>
+        <div className="mt-[200px] p-10 text-center max-w-full">
+          <h3 ref={title} className="text-6xl md:text-7xl font-extrabold">jamie's sanctuary.</h3>
+          <p ref={secondarytitle} className="box font-thin md:text md:text-lg">Let's stay connected.</p>
+        </div>
+        
+        
+        <div
+          ref={bio}
+          className="px-4 sm:px-6 md:px-10 lg:px-16 max-w-xl mx-auto flex flex-col items-center justify-center gap-2 text-center break-words"
+        >
+          <span className="font-medium text-sm sm:text-base">Hi, I'm Jamie.</span>
+          <span className="font-light text-sm sm:text-base">
+            I'm an aspiring Software Engineer currently studying my first year of Computer Science at&nbsp;
+
+            <a
+              href="https://www.uwl.ac.uk"
+              target="_blank"
+              onMouseEnter={() => setHovered('uwl')}
+              onMouseLeave={() => setHovered(null)}
+              className="inline-flex items-center hover:underline hover:text-sky-200 hover:font-normal"
+            >
+              <FontAwesomeIcon
+                icon={faArrowUpRightFromSquare}
+                size="xs"
+                beatFade={hovered === 'uwl'}
+                className="mr-1 align-middle"
+              />
+              <span className="whitespace-nowrap">University of West London</span>
+            </a>
+            <span>, I enjoy coming up with solutions to complex problems and enjoy music and art as side hobbies.</span>
+          </span>
+        </div>
+
+
+        <div ref={main} className="flex my-10 gap-6 justify-center align-middle font-light items-center max-w-full text-sm sm:text-base">
+          <div>
+            <a
+              href=""
+              onMouseEnter={() => setHovered('linkedin')}
+              onMouseLeave={() => setHovered(null)}
+              className="hover:underline hover:text-sky-200 hover:font-normal inline-flex items-center gap-2"
+            >
+              <FontAwesomeIcon icon={faArrowUpRightFromSquare} size="xs" beatFade={hovered === 'linkedin'} className="mx-1"/>
+              LinkedIn
+            </a>
+          </div>
+          <div>
+            <a
+              href=""
+              onMouseEnter={() => setHovered('github')}
+              onMouseLeave={() => setHovered(null)}
+              className="hover:underline hover:text-sky-200 hover:font-normal inline-flex items-center gap-2"
+            >
+              <FontAwesomeIcon icon={faArrowUpRightFromSquare} size="xs" beatFade={hovered === 'github'} className="mx-1"/>
+              GitHub
+            </a>
+          </div>
+          <div>
+            <a
+              href=""
+              onMouseEnter={() => setHovered('x')}
+              onMouseLeave={() => setHovered(null)}
+              className="hover:underline hover:text-sky-200 hover:font-normal inline-flex items-center gap-2"
+            >
+              <FontAwesomeIcon icon={faArrowUpRightFromSquare} size="xs" beatFade={hovered === 'x'} className="mx-1"/>
+              𝕏
+            </a>
+          </div>
+        </div>
+
+
+        <div ref={portfolio} className="max-w-full text-center">
+          <div className="font-light italic mt-[200px] text-sm sm:text-base">
+            My portfolio is currently in the works. Please check back later!
+          </div>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
   );
 }
