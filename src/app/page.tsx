@@ -70,7 +70,7 @@ export default function Home() {
         <div ref={main} className="flex my-10 gap-6 justify-center align-middle font-light items-center max-w-full text-sm sm:text-base">
           <div>
             <a
-              href=""
+              href="https://www.linkedin.com/in/jamie-whenman-1139921ab/"
               onMouseEnter={() => setHovered('linkedin')}
               onMouseLeave={() => setHovered(null)}
               className="hover:underline hover:text-sky-200 hover:font-normal inline-flex items-center gap-2"
@@ -81,7 +81,7 @@ export default function Home() {
           </div>
           <div>
             <a
-              href=""
+              href="https://github.com/jamie-whenman"
               onMouseEnter={() => setHovered('github')}
               onMouseLeave={() => setHovered(null)}
               className="hover:underline hover:text-sky-200 hover:font-normal inline-flex items-center gap-2"
@@ -92,7 +92,7 @@ export default function Home() {
           </div>
           <div>
             <a
-              href=""
+              href="https://x.com/jamie_w0141"
               onMouseEnter={() => setHovered('x')}
               onMouseLeave={() => setHovered(null)}
               className="hover:underline hover:text-sky-200 hover:font-normal inline-flex items-center gap-2"
